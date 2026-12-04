@@ -35,9 +35,13 @@ Build responsive city, favorite-band, and date-range inputs. Provide 30-, 60-, a
 
 **Verified:** the search screen shows the dark concert-discovery layout; city and artist input, artist chips, date presets, and custom dates work. The preview validates required values and displays normalized criteria locally; server search remains Step 3. Frontend tests pass (11), including preset date arithmetic, custom-range validation, required-field messages, and the form interactions. API unit and integration tests still pass, both apps build, and `vp check` formats all 28 checked files with no lint warnings or errors.
 
+**Shared UI foundation:** Button, Input, Badge, Card, and Alert were added from the shadcn registry with the shadcn CLI and live in `apps/web/src/components/ui`. They use the project-owned component source, with semantic theme tokens in `src/index.css`; feature components compose them and retain feature-specific behavior. Keep native date inputs wrapped with the shared Input for now; add shadcn Calendar and Popover only if the product needs a richer date picker, with their dependencies introduced as part of that work.
+
 ### 3. Build a fixture-backed search — Pending
 
 Add `POST /api/concert-search`. React submits the city, dates, and preferred artists; Nest returns fixture concerts in the planned result shape. Add loading, error, empty, and results states. Unit-test match classification and event normalization.
+
+- Reuse shared Button, Input, Card, Alert, and Badge primitives for the search states and result cards. Add new shared primitives when a common interaction or visual pattern appears in multiple screens; keep concert-specific composition in the search feature.
 
 ### 4. Add accounts and saved preferences — Pending
 

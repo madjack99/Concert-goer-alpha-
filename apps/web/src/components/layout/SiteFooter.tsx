@@ -1,4 +1,4 @@
-import { CalendarDays } from 'lucide-react';
+import { CalendarDays } from "lucide-react";
 
 export function SiteFooter() {
   return (

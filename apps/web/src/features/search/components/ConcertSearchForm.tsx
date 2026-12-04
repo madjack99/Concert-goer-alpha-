@@ -1,4 +1,6 @@
 import { Search } from "lucide-react";
+import { Button } from "@/components/ui/button";
+import { Card } from "@/components/ui/card";
 import { useState } from "react";
 import type { FormEvent } from "react";
 import {
@@ -34,7 +36,11 @@ export function ConcertSearchForm() {
   function addArtist() {
     const artist = artistDraft.trim();
     if (!artist) return;
-    if (!values.artists.some((existing) => existing.toLocaleLowerCase() === artist.toLocaleLowerCase())) {
+    if (
+      !values.artists.some(
+        (existing) => existing.toLocaleLowerCase() === artist.toLocaleLowerCase(),
+      )
+    ) {
       updateValues({ artists: [...values.artists, artist] });
     }
     setArtistDraft("");
@@ -61,21 +67,31 @@ export function ConcertSearchForm() {
   }
 
   return (
-    <section className="rounded-3xl border border-white/10 bg-slate-900/70 p-5 shadow-2xl shadow-black/20 backdrop-blur sm:p-7">
+    <Card className="p-5 sm:p-7">
       <div className="mb-6">
-        <p className="text-xs font-semibold uppercase tracking-[0.16em] text-fuchsia-300">Start exploring</p>
+        <p className="text-xs font-semibold uppercase tracking-[0.16em] text-fuchsia-300">
+          Start exploring
+        </p>
         <h2 className="mt-2 text-2xl font-semibold text-white">Find your next show</h2>
-        <p className="mt-2 text-sm leading-6 text-slate-400">Tell us where you are and who you love.</p>
+        <p className="mt-2 text-sm leading-6 text-slate-400">
+          Tell us where you are and who you love.
+        </p>
       </div>
       <form className="space-y-6" noValidate onSubmit={handleSubmit}>
-        <CityField value={values.city} error={errors.city} onChange={(city) => updateValues({ city })} />
+        <CityField
+          value={values.city}
+          error={errors.city}
+          onChange={(city) => updateValues({ city })}
+        />
         <FavoriteArtistsField
           artists={values.artists}
           draft={artistDraft}
           error={errors.artists}
           onDraftChange={setArtistDraft}
           onAdd={addArtist}
-          onRemove={(artist) => updateValues({ artists: values.artists.filter((item) => item !== artist) })}
+          onRemove={(artist) =>
+            updateValues({ artists: values.artists.filter((item) => item !== artist) })
+          }
         />
         <DateRangeSelector
           datePreset={values.datePreset}
@@ -86,11 +102,14 @@ export function ConcertSearchForm() {
           onSelectPreset={selectPreset}
           onDateChange={(field, value) => updateValues({ [field]: value })}
         />
-        <button type="submit" className="inline-flex h-12 w-full items-center justify-center gap-2 rounded-xl bg-fuchsia-300 px-5 text-sm font-bold text-slate-950 shadow-lg shadow-fuchsia-950/20 transition hover:bg-fuchsia-200 focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-fuchsia-200/30 active:translate-y-px">
+        <Button
+          type="submit"
+          className="h-12 w-full px-5 text-sm font-bold focus-visible:ring-fuchsia-200/30 active:translate-y-px"
+        >
           <Search size={17} /> Preview search
-        </button>
+        </Button>
         {request && <SearchReadyNotice request={request} />}
       </form>
-    </section>
+    </Card>
   );
 }

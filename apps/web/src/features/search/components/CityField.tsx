@@ -1,4 +1,5 @@
-import { MapPin } from 'lucide-react';
+import { MapPin } from "lucide-react";
+import { Input } from "@/components/ui/input";
 
 type CityFieldProps = {
   value: string;
@@ -18,11 +19,11 @@ export function CityField({ value, error, onChange }: CityFieldProps) {
           size={18}
           className="absolute left-4 top-1/2 -translate-y-1/2 text-slate-500"
         />
-        <input
+        <Input
           id="city"
           name="city"
           autoComplete="address-level2"
-          className="h-12 w-full rounded-xl border border-white/10 bg-white/[0.04] pl-11 pr-4 text-sm text-white outline-none transition placeholder:text-slate-500 focus:border-fuchsia-300/70 focus:ring-4 focus:ring-fuchsia-300/10"
+          className="pl-11 pr-4"
           placeholder="e.g. Warsaw"
           value={value}
           aria-invalid={Boolean(error)}

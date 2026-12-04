@@ -1,4 +1,6 @@
 import type { DatePreset, SearchFormErrors } from "../model/search-form-model";
+import { Button } from "@/components/ui/button";
+import { Input } from "@/components/ui/input";
 
 type DateRangeSelectorProps = {
   datePreset: DatePreset;
@@ -35,19 +37,16 @@ export function DateRangeSelector({
         aria-label="Concert date range"
       >
         {presets.map((preset) => (
-          <button
+          <Button
             key={preset.value}
             type="button"
+            variant={datePreset === preset.value ? "default" : "outline"}
             aria-pressed={datePreset === preset.value}
-            className={`min-h-10 rounded-lg border px-3 text-sm font-medium transition focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-fuchsia-300/20 ${
-              datePreset === preset.value
-                ? "border-fuchsia-300/60 bg-fuchsia-300/15 text-fuchsia-100"
-                : "border-white/10 bg-white/[0.025] text-slate-400 hover:border-white/20 hover:text-white"
-            }`}
+            className={`h-10 rounded-lg px-3 ${datePreset === preset.value ? "border-fuchsia-300/60 bg-fuchsia-300/15 text-fuchsia-100 shadow-none hover:bg-fuchsia-300/20" : "h-10 text-slate-400"}`}
             onClick={() => onSelectPreset(preset.value)}
           >
             {preset.label}
-          </button>
+          </Button>
         ))}
       </div>
 
@@ -58,7 +57,7 @@ export function DateRangeSelector({
           <label htmlFor="start-date" className="mb-2 block text-xs font-medium text-slate-400">
             From
           </label>
-          <input
+          <Input
             id="start-date"
             type="date"
             min={today}
@@ -66,7 +65,7 @@ export function DateRangeSelector({
             value={startDate}
             aria-invalid={Boolean(errors.startDate)}
             aria-describedby={errors.startDate ? "start-date-error" : undefined}
-            className="h-11 w-full rounded-xl border border-white/10 bg-white/[0.04] px-3 text-sm text-white outline-none [color-scheme:dark] focus:border-fuchsia-300/70 focus:ring-4 focus:ring-fuchsia-300/10 disabled:cursor-not-allowed"
+            className="h-11 px-3 [color-scheme:dark]"
             onChange={(event) => onDateChange("startDate", event.target.value)}
           />
           {errors.startDate && (
@@ -79,7 +78,7 @@ export function DateRangeSelector({
           <label htmlFor="end-date" className="mb-2 block text-xs font-medium text-slate-400">
             To
           </label>
-          <input
+          <Input
             id="end-date"
             type="date"
             min={startDate || today}
@@ -87,7 +86,7 @@ export function DateRangeSelector({
             value={endDate}
             aria-invalid={Boolean(errors.endDate)}
             aria-describedby={errors.endDate ? "end-date-error" : undefined}
-            className="h-11 w-full rounded-xl border border-white/10 bg-white/[0.04] px-3 text-sm text-white outline-none [color-scheme:dark] focus:border-fuchsia-300/70 focus:ring-4 focus:ring-fuchsia-300/10 disabled:cursor-not-allowed"
+            className="h-11 px-3 [color-scheme:dark]"
             onChange={(event) => onDateChange("endDate", event.target.value)}
           />
           {errors.endDate && (

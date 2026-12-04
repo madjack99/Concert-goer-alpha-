@@ -1,6 +1,6 @@
-import { Music2 } from 'lucide-react';
-import { ApiStatusIndicator } from '../../features/api-status/components/ApiStatusIndicator';
-import type { ApiHealthStatus } from '../../features/api-status/hooks/useApiHealth';
+import { Music2 } from "lucide-react";
+import { ApiStatusIndicator } from "../../features/api-status/components/ApiStatusIndicator";
+import type { ApiHealthStatus } from "../../features/api-status/hooks/useApiHealth";
 
 type SiteHeaderProps = {
   apiStatus: ApiHealthStatus;

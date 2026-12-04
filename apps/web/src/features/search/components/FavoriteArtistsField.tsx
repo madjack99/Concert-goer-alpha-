@@ -1,5 +1,8 @@
-import { Music2, Plus, X } from 'lucide-react';
-import type { KeyboardEvent } from 'react';
+import { Music2, Plus, X } from "lucide-react";
+import type { KeyboardEvent } from "react";
+import { Badge } from "@/components/ui/badge";
+import { Button } from "@/components/ui/button";
+import { Input } from "@/components/ui/input";
 
 type FavoriteArtistsFieldProps = {
   artists: string[];
@@ -37,10 +40,10 @@ export function FavoriteArtistsField({
             size={18}
             className="absolute left-4 top-1/2 -translate-y-1/2 text-slate-500"
           />
-          <input
+          <Input
             id="artist-draft"
             name="artist-draft"
-            className="h-12 w-full rounded-xl border border-white/10 bg-white/[0.04] pl-11 pr-4 text-sm text-white outline-none transition placeholder:text-slate-500 focus:border-fuchsia-300/70 focus:ring-4 focus:ring-fuchsia-300/10"
+            className="pl-11 pr-4"
             placeholder="Type an artist name"
             value={draft}
             aria-invalid={Boolean(error)}
@@ -49,14 +52,16 @@ export function FavoriteArtistsField({
             onChange={(event) => onDraftChange(event.target.value)}
           />
         </div>
-        <button
+        <Button
           type="button"
-          className="grid h-12 w-12 shrink-0 place-items-center rounded-xl border border-white/10 bg-white/[0.07] text-white transition hover:border-fuchsia-300/50 hover:bg-fuchsia-300/10 focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-fuchsia-300/20"
+          variant="outline"
+          size="icon"
+          className="h-12 w-12 shrink-0 bg-white/[0.07] text-white hover:border-fuchsia-300/50 hover:bg-fuchsia-300/10"
           aria-label="Add favorite artist"
           onClick={onAdd}
         >
           <Plus size={19} />
-        </button>
+        </Button>
       </div>
       <p id="artists-help" className="mt-2 text-xs text-slate-500">
         Press Enter or use the plus button to add each artist.
@@ -70,17 +75,19 @@ export function FavoriteArtistsField({
         <ul aria-label="Favorite artists added" className="mt-3 flex flex-wrap gap-2">
           {artists.map((artist) => (
             <li key={artist}>
-              <span className="inline-flex items-center gap-2 rounded-full border border-fuchsia-300/20 bg-fuchsia-300/[0.08] py-1.5 pl-3 pr-1.5 text-sm text-fuchsia-100">
+              <Badge className="py-1.5 pl-3 pr-1.5">
                 {artist}
-                <button
+                <Button
                   type="button"
-                  className="grid h-6 w-6 place-items-center rounded-full text-fuchsia-200/70 transition hover:bg-white/10 hover:text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-fuchsia-200"
+                  variant="ghost"
+                  size="icon"
+                  className="size-6 rounded-full text-fuchsia-200/70 hover:bg-white/10 hover:text-white focus-visible:ring-2 focus-visible:ring-fuchsia-200"
                   aria-label={`Remove ${artist}`}
                   onClick={() => onRemove(artist)}
                 >
                   <X size={14} />
-                </button>
-              </span>
+                </Button>
+              </Badge>
             </li>
           ))}
         </ul>

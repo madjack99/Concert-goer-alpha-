@@ -1,0 +1,17 @@
+{
+  "name": "concert-finder",
+  "private": true,
+  "packageManager": "pnpm@11.25.0",
+  "engines": { "node": ">=24" },
+  "scripts": {
+    "dev": "vp run -r --parallel dev",
+    "build": "vp run -r build",
+    "test": "vp run -r test",
+    "test:web": "vp -C apps/web test",
+    "test:api": "vp run --filter ./apps/api test && vp run --filter ./apps/api test:e2e",
+    "check": "vp check"
+  },
+  "devDependencies": {
+    "vite-plus": "^1.0.0"
+  }
+}

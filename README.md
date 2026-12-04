@@ -9,18 +9,18 @@ A React + Nest.js concert discovery app in a pnpm monorepo.
 
 ## Install and run
 
-~~~sh
+```sh
 pnpm install
 pnpm run dev
-~~~
+```
 
 The React app runs at http://localhost:5173 and the API at http://localhost:3000.
 Vite proxies `/api/*` requests to Nest.js.
 
 ## Verify
 
-~~~sh
+```sh
 pnpm run test
 pnpm run test:api
 pnpm run build
-~~~
+```

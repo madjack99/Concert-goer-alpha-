@@ -1,6 +1,6 @@
-@import 'tailwindcss';
-@import 'shadcn/tailwind.css';
-@import 'tw-animate-css';
+@import "tailwindcss";
+@import "shadcn/tailwind.css";
+@import "tw-animate-css";
 
 @custom-variant dark (&:is(.dark *));
 
@@ -14,6 +14,11 @@
   -webkit-font-smoothing: antialiased;
 }
 
+::selection {
+  color: #10131c;
+  background: #f0abfc;
+}
+
 * {
   box-sizing: border-box;
 }
@@ -22,7 +27,5 @@ body {
   min-width: 320px;
   min-height: 100vh;
   margin: 0;
-  background:
-    radial-gradient(ellipse at 70% 5%, rgb(111 48 137 / 22%), transparent 38rem),
-    #10131c;
+  background: radial-gradient(ellipse at 70% 5%, rgb(111 48 137 / 22%), transparent 38rem), #10131c;
 }

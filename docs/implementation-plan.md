@@ -4,17 +4,17 @@ This is the canonical build plan for the project. Update it as implementation de
 
 ## Progress
 
-| Step | Status |
-| --- | --- |
-| 1. Bootstrap the workspace | Complete |
-| 2. Add the UI foundation and search form | Pending |
-| 3. Build a fixture-backed search | Pending |
-| 4. Add accounts and saved preferences | Pending |
-| 5. Add city and artist lookup | Pending |
-| 6. Connect real concert listings | Pending |
-| 7. Add similar-artist explanations | Pending |
-| 8. Add music links and best-effort tracks | Pending |
-| 9. Verify the full React-to-Nest flow | Pending |
+| Step                                      | Status   |
+| ----------------------------------------- | -------- |
+| 1. Bootstrap the workspace                | Complete |
+| 2. Add the UI foundation and search form  | Complete |
+| 3. Build a fixture-backed search          | Pending  |
+| 4. Add accounts and saved preferences     | Pending  |
+| 5. Add city and artist lookup             | Pending  |
+| 6. Connect real concert listings          | Pending  |
+| 7. Add similar-artist explanations        | Pending  |
+| 8. Add music links and best-effort tracks | Pending  |
+| 9. Verify the full React-to-Nest flow     | Pending  |
 
 ## Build Steps
 
@@ -29,9 +29,11 @@ This is the canonical build plan for the project. Update it as implementation de
 
 **Verified:** Node 24.11.1, pnpm 11.25.0, and Vite+ 1.8.0. `pnpm exec vp install --frozen-lockfile` succeeds. Frontend tests pass (3), Nest unit tests pass (1), and the Nest HTTP integration test passes (1). Both apps build. With both dev servers running, the React page is served successfully and `http://localhost:5173/api/health` returns `{ "status": "ok" }` through the Vite proxy.
 
-### 2. Add the UI foundation and search form — Pending
+### 2. Add the UI foundation and search form — Complete
 
 Build responsive city, favorite-band, and date-range inputs. Provide 30-, 60-, and 90-day presets plus custom dates. Validate required input and add unit tests for form validation and date-range logic.
+
+**Verified:** the search screen shows the dark concert-discovery layout; city and artist input, artist chips, date presets, and custom dates work. The preview validates required values and displays normalized criteria locally; server search remains Step 3. Frontend tests pass (11), including preset date arithmetic, custom-range validation, required-field messages, and the form interactions. API unit and integration tests still pass, both apps build, and `vp check` formats all 28 checked files with no lint warnings or errors.
 
 ### 3. Build a fixture-backed search — Pending
 

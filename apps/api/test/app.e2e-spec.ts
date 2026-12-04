@@ -1,9 +1,9 @@
-import { INestApplication } from '@nestjs/common';
-import { Test } from '@nestjs/testing';
-import request from 'supertest';
-import { AppModule } from '../src/app.module';
+import { INestApplication } from "@nestjs/common";
+import { Test } from "@nestjs/testing";
+import request from "supertest";
+import { AppModule } from "../src/app.module";
 
-describe('GET /api/health', () => {
+describe("GET /api/health", () => {
   let app: INestApplication;
 
   beforeAll(async () => {
@@ -12,7 +12,7 @@ describe('GET /api/health', () => {
     }).compile();
 
     app = moduleRef.createNestApplication();
-    app.setGlobalPrefix('api');
+    app.setGlobalPrefix("api");
     await app.init();
   });
 
@@ -20,10 +20,7 @@ describe('GET /api/health', () => {
     await app.close();
   });
 
-  it('returns the health status', async () => {
-    await request(app.getHttpServer())
-      .get('/api/health')
-      .expect(200)
-      .expect({ status: 'ok' });
+  it("returns the health status", async () => {
+    await request(app.getHttpServer()).get("/api/health").expect(200).expect({ status: "ok" });
   });
 });

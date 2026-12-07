@@ -8,7 +8,7 @@ This is the canonical build plan for the project. Update it as implementation de
 | ----------------------------------------- | -------- |
 | 1. Bootstrap the workspace                | Complete |
 | 2. Add the UI foundation and search form  | Complete |
-| 3. Build a fixture-backed search          | Pending  |
+| 3. Build a fixture-backed search          | Complete |
 | 4. Add accounts and saved preferences     | Pending  |
 | 5. Add city and artist lookup             | Pending  |
 | 6. Connect real concert listings          | Pending  |
@@ -33,15 +33,17 @@ This is the canonical build plan for the project. Update it as implementation de
 
 Build responsive city, favorite-band, and date-range inputs. Provide 30-, 60-, and 90-day presets plus custom dates. Validate required input and add unit tests for form validation and date-range logic.
 
-**Verified:** the search screen shows the dark concert-discovery layout; city and artist input, artist chips, date presets, and custom dates work. The preview validates required values and displays normalized criteria locally; server search remains Step 3. Frontend tests pass (11), including preset date arithmetic, custom-range validation, required-field messages, and the form interactions. API unit and integration tests still pass, both apps build, and `vp check` formats all 28 checked files with no lint warnings or errors.
+**Verified:** the search screen shows the dark concert-discovery layout; city and artist input, artist chips, date presets, and custom dates work. The form validates required values before submitting normalized criteria to the API. Frontend tests pass, including preset date arithmetic, custom-range validation, required-field messages, and form interactions. API unit and integration tests pass, both apps build, and `vp check` reports no formatting or lint issues.
 
 **Shared UI foundation:** Button, Input, Badge, Card, and Alert were added from the shadcn registry with the shadcn CLI and live in `apps/web/src/components/ui`. They use the project-owned component source, with semantic theme tokens in `src/index.css`; feature components compose them and retain feature-specific behavior. Keep native date inputs wrapped with the shared Input for now; add shadcn Calendar and Popover only if the product needs a richer date picker, with their dependencies introduced as part of that work.
 
-### 3. Build a fixture-backed search — Pending
+### 3. Build a fixture-backed search — Complete
 
 Add `POST /api/concert-search`. React submits the city, dates, and preferred artists; Nest returns fixture concerts in the planned result shape. Add loading, error, empty, and results states. Unit-test match classification and event normalization.
 
 - Reuse shared Button, Input, Card, Alert, and Badge primitives for the search states and result cards. Add new shared primitives when a common interaction or visual pattern appears in multiple screens; keep concert-specific composition in the search feature.
+
+**Verified:** `POST /api/concert-search` validates search criteria, filters deterministic Warsaw and Krakow fixtures by city/date/artist, and returns normalized events with exact or related-act match labels. The React form calls the endpoint and displays loading, error, empty, and results states. Frontend tests pass (14), API unit tests pass (8), and API integration tests pass (4). Both apps build, and `vp check` reports all 51 files formatted with no lint warnings or errors.
 
 ### 4. Add accounts and saved preferences — Pending
 

@@ -1,8 +1,8 @@
-import { Search } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Card } from "@/components/ui/card";
 import { useState } from "react";
 import type { FormEvent } from "react";
+import { searchConcerts } from "../api/concert-search-api";
 import {
   createSearchRequest,
   getPresetRange,
@@ -13,7 +13,8 @@ import type { DatePreset, SearchFormErrors, SearchFormValues } from "../model/se
 import { CityField } from "./CityField";
 import { DateRangeSelector } from "./DateRangeSelector";
 import { FavoriteArtistsField } from "./FavoriteArtistsField";
-import { SearchReadyNotice } from "./SearchReadyNotice";
+import { ConcertResults } from "./ConcertResults";
+import type { SearchStatus } from "./ConcertResults";
 
 export function ConcertSearchForm() {
   const today = toDateInputValue(new Date());
@@ -25,12 +26,16 @@ export function ConcertSearchForm() {
   }));
   const [artistDraft, setArtistDraft] = useState("");
   const [errors, setErrors] = useState<SearchFormErrors>({});
-  const [request, setRequest] = useState<ReturnType<typeof createSearchRequest> | null>(null);
+  const [status, setStatus] = useState<SearchStatus>("idle");
+  const [results, setResults] = useState<Awaited<ReturnType<typeof searchConcerts>>["results"]>([]);
+  const [searchError, setSearchError] = useState<string>();
 
   function updateValues(next: Partial<SearchFormValues>) {
     setValues((current) => ({ ...current, ...next }));
     setErrors({});
-    setRequest(null);
+    setStatus("idle");
+    setResults([]);
+    setSearchError(undefined);
   }
 
   function addArtist() {
@@ -55,15 +60,31 @@ export function ConcertSearchForm() {
     updateValues({ datePreset: preset, ...range });
   }
 
-  function handleSubmit(event: FormEvent<HTMLFormElement>) {
+  async function handleSubmit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
     const nextErrors = validateSearchForm(values, today);
     setErrors(nextErrors);
     if (Object.keys(nextErrors).length) {
-      setRequest(null);
+      setStatus("idle");
+      setResults([]);
       return;
     }
-    setRequest(createSearchRequest(values, new Date(`${today}T00:00:00`)));
+    setStatus("loading");
+    setSearchError(undefined);
+    try {
+      const response = await searchConcerts(
+        createSearchRequest(values, new Date(`${today}T00:00:00`)),
+      );
+      setResults(response.results);
+      setStatus(response.results.length > 0 ? "success" : "empty");
+    } catch (error) {
+      setSearchError(
+        error instanceof Error
+          ? error.message
+          : "We couldn't load concert results. Please try again.",
+      );
+      setStatus("error");
+    }
   }
 
   return (
@@ -104,11 +125,17 @@ export function ConcertSearchForm() {
         />
         <Button
           type="submit"
+          disabled={status === "loading"}
           className="h-12 w-full px-5 text-sm font-bold focus-visible:ring-fuchsia-200/30 active:translate-y-px"
         >
-          <Search size={17} /> Preview search
+          {status === "loading" ? "Searching…" : "Search concerts"}
         </Button>
-        {request && <SearchReadyNotice request={request} />}
+        <ConcertResults
+          status={status}
+          city={values.city.trim()}
+          results={results}
+          error={searchError}
+        />
       </form>
     </Card>
   );

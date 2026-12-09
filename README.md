@@ -11,6 +11,9 @@ A React + Nest.js concert discovery app in a pnpm monorepo.
 
 ```sh
 pnpm install
+cp apps/api/.env.example apps/api/.env
+pnpm run db:up
+pnpm --filter @concert-finder/api db:migrate
 pnpm run dev
 ```
 
@@ -24,3 +27,5 @@ pnpm run test
 pnpm run test:api
 pnpm run build
 ```
+
+API integration tests use the separate `concert_finder_test` database and apply migrations automatically. Start PostgreSQL first with `pnpm run db:up`. The development database is `concert_finder_dev`; local data persists in the Compose volume. `pnpm run db:down` stops the database without removing that volume.

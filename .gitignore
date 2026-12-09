@@ -4,7 +4,9 @@ coverage/
 .env
 .env.*
 !.env.example
+!**/.env.example
 .turbo/
 .vite/
 .vite-temp/
 apps/api/test-results/
+apps/api/src/generated/prisma/

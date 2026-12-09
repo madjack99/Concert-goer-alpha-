@@ -7,7 +7,9 @@
     "test": "vp run -r test",
     "test:web": "vp -C apps/web test",
     "test:api": "vp run --filter ./apps/api test && vp run --filter ./apps/api test:e2e",
-    "check": "vp check"
+    "check": "vp check",
+    "db:up": "docker compose up -d",
+    "db:down": "docker compose down"
   },
   "devDependencies": {
     "vite-plus": "^1.0.0"

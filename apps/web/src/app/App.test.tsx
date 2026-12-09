@@ -41,6 +41,9 @@ function stubHealthyApi(searchResponse = sampleSearchResponse) {
     if (String(input) === "/api/health") {
       return Promise.resolve({ ok: true, json: async () => ({ status: "ok" }) });
     }
+    if (String(input) === "/api/auth/me") {
+      return Promise.resolve({ ok: false, status: 401, json: async () => ({}) });
+    }
     return Promise.resolve({ ok: true, json: async () => searchResponse });
   });
   vi.stubGlobal("fetch", fetchMock);
@@ -73,6 +76,40 @@ describe("App", () => {
     render(<App />);
 
     expect(await screen.findByText("API offline")).toBeInTheDocument();
+  });
+
+  it("loads saved city and artists into the search form when signed in", async () => {
+    vi.stubGlobal(
+      "fetch",
+      vi.fn((input: RequestInfo | URL) => {
+        if (String(input) === "/api/health") {
+          return Promise.resolve({ ok: true, json: async () => ({ status: "ok" }) });
+        }
+        if (String(input) === "/api/auth/me") {
+          return Promise.resolve({
+            ok: true,
+            status: 200,
+            json: async () => ({
+              user: {
+                id: "user-1",
+                email: "listener@example.test",
+                city: "Krakow",
+                favoriteArtists: ["Radiohead"],
+              },
+            }),
+          });
+        }
+        return Promise.resolve({ ok: true, json: async () => sampleSearchResponse });
+      }),
+    );
+
+    render(<App />);
+
+    expect(await screen.findByDisplayValue("Krakow")).toBeInTheDocument();
+    expect(screen.getByText("listener@example.test")).toBeInTheDocument();
+    expect(
+      screen.getByRole("button", { name: "Save current search preferences" }),
+    ).toBeInTheDocument();
   });
 
   it("validates required fields before previewing a search", async () => {
@@ -140,6 +177,9 @@ describe("App", () => {
     const fetchMock = vi.fn((input: RequestInfo | URL, _init?: RequestInit) => {
       if (String(input) === "/api/health") {
         return Promise.resolve({ ok: true, json: async () => ({ status: "ok" }) });
+      }
+      if (String(input) === "/api/auth/me") {
+        return Promise.resolve({ ok: false, status: 401, json: async () => ({}) });
       }
       return Promise.resolve({ ok: false, json: async () => ({}) });
     });

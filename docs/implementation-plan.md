@@ -9,7 +9,7 @@ This is the canonical build plan for the project. Update it as implementation de
 | 1. Bootstrap the workspace                | Complete |
 | 2. Add the UI foundation and search form  | Complete |
 | 3. Build a fixture-backed search          | Complete |
-| 4. Add accounts and saved preferences     | Pending  |
+| 4. Add accounts and saved preferences     | Complete |
 | 5. Add city and artist lookup             | Pending  |
 | 6. Connect real concert listings          | Pending  |
 | 7. Add similar-artist explanations        | Pending  |
@@ -45,9 +45,17 @@ Add `POST /api/concert-search`. React submits the city, dates, and preferred art
 
 **Verified:** `POST /api/concert-search` validates search criteria, filters deterministic Warsaw and Krakow fixtures by city/date/artist, and returns normalized events with exact or related-act match labels. The React form calls the endpoint and displays loading, error, empty, and results states. Frontend tests pass (14), API unit tests pass (8), and API integration tests pass (4). Both apps build, and `vp check` reports all 51 files formatted with no lint warnings or errors.
 
-### 4. Add accounts and saved preferences — Pending
+### 4. Add accounts and saved preferences — Complete
 
 Add email/password sign-up and sign-in, an HTTP-only session cookie, and saved city and favorite artists. Persist them in PostgreSQL through Prisma. Integration-test authentication and profile endpoints against a dedicated test database.
+
+- Run PostgreSQL 17 locally through Docker Compose with a named volume and separate `concert_finder_dev` / `concert_finder_test` databases. Host port `5433` avoids the existing listener on `5432`.
+- Use Prisma ORM 7.10.1 with the PostgreSQL driver adapter. Store the schema and checked-in migration under `apps/api/prisma`; generate the Prisma Client into an ignored source folder before API dev/build.
+- Store passwords with bcryptjs. Issue random HTTP-only, SameSite=Lax session cookies; persist only SHA-256 token hashes and expiration dates. Set `SESSION_COOKIE_SECURE=true` in production.
+- Add account registration, sign-in/out, current-user, and preference update endpoints. The React account panel loads saved preferences into the search form and can save the current city and artists.
+- `pnpm run test:api` applies migrations to `TEST_DATABASE_URL` only after verifying it points to `concert_finder_test`, then runs API integration tests.
+
+**Verified:** the Prisma schema validates and migrations apply to both local databases. Frontend tests pass (15), API unit tests pass (8), and API integration tests pass (7), covering registration, duplicate accounts, login, logout, session cookies, preference persistence, and unauthorized access. Both apps build, and `vp check` reports all 61 files formatted with no lint warnings or errors.
 
 ### 5. Add city and artist lookup — Pending
 
